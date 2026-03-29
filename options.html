@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynapseClick - 规则配置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <div>
+          <h1>SynapseClick</h1>
+          <p class="subtitle">智能自动点击插件</p>
+        </div>
+        <button id="themeToggle" class="theme-toggle" title="切换主题">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="rules-section">
+        <div class="section-header">
+          <h2>规则列表</h2>
+          <button id="addRuleBtn" class="btn btn-primary">
+            <span class="icon">+</span> 添加规则
+          </button>
+        </div>
+
+        <div id="rulesList" class="rules-list">
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>暂无规则</p>
+          <p class="empty-hint">点击上方按钮添加第一条规则</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">添加规则</h3>
+          <button id="closeModal" class="btn-close">&times;</button>
+        </div>
+
+        <form id="ruleForm" class="rule-form">
+          <input type="hidden" id="ruleId">
+          
+          <div class="form-group">
+            <label for="urlPattern">网站匹配</label>
+            <input 
+              type="text" 
+              id="urlPattern" 
+              placeholder="例如: *://*.example.com/* 或 https://example.com/page"
+              required
+            >
+            <small class="form-hint">支持精确匹配和模糊匹配（使用 * 通配符）</small>
+          </div>
+
+          <div class="form-group">
+            <label for="xpath">目标 XPath</label>
+            <input 
+              type="text" 
+              id="xpath" 
+              placeholder="例如: //button[@id='submit']"
+              required
+            >
+            <small class="form-hint">右键点击页面元素 → 检查 → 复制 XPath</small>
+          </div>
+
+          <div class="form-group">
+            <label for="strategy">执行策略</label>
+            <select id="strategy">
+              <option value="dom">页面加载后执行</option>
+              <option value="observer">持续监听 DOM 变化</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="maxExecutions">执行次数限制</label>
+            <select id="maxExecutions">
+              <option value="1">仅执行一次</option>
+              <option value="unlimited">无限制</option>
+            </select>
+          </div>
+
+          <div class="form-group toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="enabled" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">启用此规则</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="resetBtn" class="btn btn-secondary">重置</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button id="resetAllBtn" class="btn btn-secondary btn-small">
+          重置所有规则
+        </button>
+        <button id="exportBtn" class="btn btn-secondary btn-small">
+          导出配置
+        </button>
+        <button id="importBtn" class="btn btn-secondary btn-small">
+          导入配置
+        </button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

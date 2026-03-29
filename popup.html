@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynapseClick</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">SynapseClick</span>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" title="切换主题">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div id="statusIndicator" class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text">已启用</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="popup-content">
+      <div class="control-section">
+        <div class="toggle-container">
+          <label class="toggle-switch">
+            <input type="checkbox" id="pluginToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">启用插件</span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-card">
+          <div class="info-label">活跃规则</div>
+          <div id="activeRulesCount" class="info-value">0</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">总规则数</div>
+          <div id="totalRulesCount" class="info-value">0</div>
+        </div>
+      </div>
+
+      <div class="rules-preview">
+        <div class="preview-header">
+          <span>规则预览</span>
+        </div>
+        <div id="rulesPreview" class="rules-list-preview">
+          <div class="preview-empty">暂无规则</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="popup-footer">
+      <button id="optionsBtn" class="btn btn-primary">
+        <span>⚙️</span> 配置规则
+      </button>
+      <button id="resetExecutedBtn" class="btn btn-secondary">
+        <span>🔄</span> 重置执行状态
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
